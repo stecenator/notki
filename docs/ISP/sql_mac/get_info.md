@@ -4,6 +4,8 @@ icon: material/table-search
 
 # SQL
 
+Celem tego rozdziału jest jego ostatni punkt, czyli [Raport ogólny](#raport-ogolny), którego 
+
 Zbiór użytecznych zapytań SQL, definicji skryptów serwera i makr, których używam do zbierania danych do dokumentacji wdrożeniowej i podczas pracy z TSM/ISP. SQLe pomagąjące w codziennnym życiu, oraz odpowiednie definicje skryptów, znajduję się w [tym](macros.md) rozdziale.
 
 W tym rozdziale trzymam też zwykłe komendy typu `query cośtam`, bo często podają dokładnie to czego mi potrzeba, żeby się rozejrzeć w danej instancji.
@@ -200,6 +202,29 @@ Takie trochę lepsze `q node`.
     ```
     --8<-- "scripts/isp-sql/node_stats.dsm"
     ```
+
+### Proxy
+
+Relacje proxy typu agent-target najlepiej pokazuje oryginalna komenda:
+
+```
+query proxy
+```
+
+Czasem jednak trzeba spojrzeć nieco inaczej, i tu przydają się te SQLe:
+
+=== "Target+Agent"
+
+    ```sql
+    --8<-- "scripts/isp-sql/q_proxy_agents.sql"
+    ```
+
+=== "Agent+Target"
+
+    ```sql
+    --8<-- "scripts/isp-sql/q_agent_by_proxy.sql"
+    ```
+
 
 ### Klienci nieaktywni od 30+ dni
 
@@ -488,6 +513,12 @@ Czasem, zwłaszcza do celów dokumentacyjnych, potrzebuję wykonać to wszystko
 /* ------------------------------------------------- */
 /* Node statistics. Oldest first */
 --8<-- "scripts/isp-sql/node_stats.sql"
+/* ------------------------------------------------- */
+/* Proxy relationships: Agent by proxy */
+--8<-- "scripts/isp-sql/q_agent_by_proxy.sql"
+/* ------------------------------------------------- */
+/* Proxy relationships: Proxy by agent */
+--8<-- "scripts/isp-sql/q_proxy_agents.sql"
 /* ------------------------------------------------- */
 /* Nodes inactive for more than 30 days */
 --8<-- "scripts/isp-sql/inactive_nodes.sql"

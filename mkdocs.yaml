@@ -163,6 +163,7 @@ nav:
     - virt/README.md
     - Libvirt: virt/libvirt.md
     - QCOW2 i inne dyski: virt/qemu-img.md
+    - Backup VM Windows 11: virt/backup-win11.md
   - WinDOS: 
     - WinDOS/index.md
     - WinDOS/PS.md

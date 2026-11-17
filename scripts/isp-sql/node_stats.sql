@@ -1,4 +1,4 @@
-select cast(node_name as char(15)) Node,cast(DOMAIN_NAME as char(20)) Domain, -
+select cast(node_name as char(45)) Node,cast(DOMAIN_NAME as char(20)) Domain, -
         cast(CLIENT_VERSION || '.' || CLIENT_RELEASE || '.' || CLIENT_LEVEL || '.' || CLIENT_SUBLEVEL as char(12)) as ver, -
         cast(APPLICATION_VERSION || '.' || APPLICATION_RELEASE || '.' || APPLICATION_LEVEL || '.' || APPLICATION_SUBLEVEL as char(15)) as app, -
         PLATFORM_NAME, -

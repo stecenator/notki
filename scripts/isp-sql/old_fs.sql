@@ -1,5 +1,5 @@
-select cast(node_name as char(15)) node, -
-        cast(FILESPACE_NAME as char(35)) FS, -
+select cast(node_name as char(45)) node, -
+        cast(FILESPACE_NAME as char(45)) FS, -
         (days(current date) - days(BACKUP_END)) LAST_FS_BKP -
     from filespaces -
     where  (days(current date) - days(BACKUP_END))>30 -
