@@ -2,5 +2,5 @@ select PARENTRULENAME, -
         SUBRULENAME, -
         ACTION_TYPE, -
         cast(nodename as char(30)) Node -
-    from sublrules -
+    from subrules -
     order by PARENTRULENAME, SUBRULENAME
