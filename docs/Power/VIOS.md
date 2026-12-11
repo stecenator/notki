@@ -299,3 +299,11 @@ ioscli lsmap -all -npiv -field name clntid clntname vfcclient fc vfcclientdrc -f
     vfchost10,8, , ,fcs0, 
     vfchost11,8, , ,fcs1,
     ```
+
+## VSCSI
+
+Liting mapowań vscsi, np CDROMów:
+
+```sh title="Mapowanie vSCSI"
+ioscli lsmap -all -field svsa physloc vtd clientid backing -fmt ,
+```

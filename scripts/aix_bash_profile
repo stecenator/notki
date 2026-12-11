@@ -1,0 +1,4 @@
+# Wczytaj konfiguracje interaktywnego Basha
+if [ -f "$HOME/.bashrc" ]; then
+    . "$HOME/.bashrc"
+fi

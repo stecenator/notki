@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Konwertuje output z `lssyscfg -r prof` na plik dla `mksyscfg -r lpar -f plik`.
+
+Użycie:
+    prep_lpar_prof wejscie.profile.hmc > wyjscie.mksyscfg
+    prep_lpar_prof wejscie.profile.hmc -o wyjscie.mksyscfg -n nowa-nazwa --drop-id
+
+Na HMC:
+    mksyscfg -r lpar -m <system> -f wyjscie.mksyscfg
+"""
+import argparse
+import sys
+
+# Atrybuty z lssyscfg, których mksyscfg nie akceptuje lub które
+# powodują błąd przy tworzeniu LPARu.
+DROP = {
+    "lpar_io_pool_ids",          # przestarzałe
+    "shared_proc_pool_name",     # duplikuje shared_proc_pool_id
+    "electronic_err_reporting",  # lssyscfg zwraca "null" - niepoprawne dla mksyscfg
+    "kvm_reserved_mem_percent",  # brak w mksyscfg
+    "ppt_ratio",                 # nie jest ustawiane przy tworzeniu LPARu
+    "lpar_placement",            # nie jest wymagane
+}
+
+
+def split_fields(line):
+    """Dzieli linię po przecinkach, ignorując przecinki w cudzysłowach."""
+    fields, cur, in_q = [], [], False
+    for ch in line:
+        if ch == '"':
+            in_q = not in_q
+        if ch == "," and not in_q:
+            fields.append("".join(cur))
+            cur = []
+        else:
+            cur.append(ch)
+    fields.append("".join(cur))
+    return fields
+
+
+def key_of(field):
+    """Nazwa atrybutu; pole może zaczynać się od cudzysłowu."""
+    return field.lstrip('"').split("=", 1)[0]
+
+
+def convert(line, new_name, drop_id):
+    out = []
+    for field in split_fields(line.strip()):
+        key = key_of(field)
+        if key in DROP or (key == "lpar_id" and drop_id):
+            continue
+        # lssyscfg: name=<profil>,lpar_name=<lpar>
+        # mksyscfg: profile_name=<profil>,name=<lpar>
+        if key == "name":
+            field = "profile_name=" + field.split("=", 1)[1]
+        elif key == "lpar_name":
+            field = "name=" + (new_name or field.split("=", 1)[1])
+        out.append(field)
+    return ",".join(out)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("input", help="plik z lssyscfg -r prof ('-' = stdin)")
+    ap.add_argument("-o", "--output", help="plik wyjściowy (domyślnie stdout)")
+    ap.add_argument("-n", "--new-name", help="nowa nazwa LPARu")
+    ap.add_argument("--drop-id", action="store_true",
+                    help="usuń lpar_id (HMC przydzieli wolny)")
+    args = ap.parse_args()
+
+    if args.input == "-":
+        lines = sys.stdin.read().splitlines()
+    else:
+        with open(args.input) as f:
+            lines = f.read().splitlines()
+
+    text = "\n".join(convert(l, args.new_name, args.drop_id)
+                     for l in lines if l.strip()) + "\n"
+    if args.output:
+        with open(args.output, "w") as f:
+            f.write(text)
+    else:
+        sys.stdout.write(text)
+
+
+if __name__ == "__main__":
+    main()

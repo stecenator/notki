@@ -11,13 +11,32 @@ icon: IBM-Power
 
 ## AIX
 
-### Ulinoxowienie AIXa
-
 Mój ulubiony szablon pliku `.kshrc`. Na VIOSie z resztą też :shrug:.
 
 ```sh title=".kshrc"
 --8<-- "Power/template/kshrc_template.sh"
 ```
+
+### Ulinoxowienie AIXa
+
+Ale `bash` jest fajniejszy. Podczas logowania czyta plik `.bash_profile`, dlatego jełśi chcesz mieć login shell "bash", to:
+
+```bash title="~/.bash_profile"
+--8<-- "scripts/aix_bash_profile"
+```
+
+A `.bashrc` wygląda tak:
+
+```bash title="~/.bashrc"
+--8<-- "scripts/aix_bashrc"
+```
+
+!!! Tip 
+
+    Jeśli `chsh` nie pokazuje Basha jako shella możliwego do ustawianie, upewnij się, że scieżka `/opt/freeware/bin/bash` jest dopisana do stanzy `usw` w pliku `/etc/security/login.cfg`. Tak jest np w AIX 7.2. A w 7.3 jest już ładnie :smile:.
+
+
+---
 
 #### DNF
 
@@ -46,3 +65,9 @@ Dnf na AIXie można instalować na dwa sposoby. Lokalnie z krążka scięgnieße
 
     !!! Note "Ważne"
         Jako prametr nalezy podać punk montowania DVD z Toolboxem.
+
+
+## Rożne tricki i linki
+
+- LCD - [Menu 30](https://www.ibm.com/support/pages/panel-function-30) - odczutanie adresów FSP.
+- 

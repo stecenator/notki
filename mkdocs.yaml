@@ -156,6 +156,7 @@ nav:
   - Power:
     - Power/index.md
     - HMC: Power/HMC.md
+    - LPAR: Power/lpar.md
     - VIOS: Power/VIOS.md
   - Unix:
       - UNX/index.md
