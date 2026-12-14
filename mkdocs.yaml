@@ -155,6 +155,7 @@ nav:
     - Obrazki: mkdocs/img.md
   - Power:
     - Power/index.md
+    - AIX: Power/AIX.md
     - HMC: Power/HMC.md
     - LPAR: Power/lpar.md
     - VIOS: Power/VIOS.md

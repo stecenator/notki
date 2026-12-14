@@ -6,6 +6,16 @@ icon: simple/ansible
 
 Rzeczy związane z automatyzacją. Rozkminiam moduły IBMa, ale jest tu też trochę generycznych tematów linuxowych.
 
+## Instalacja kolekcji
+
+Najlepszym powmysłem jest poszukanie kolekcji w repozytorium dytrybucji, moja ukochana :fedora: jest akurat dość dobrze wyposażona, ale kilku spod znaku IBM nie ma. 
+
+Ale jeśli nie ma, to możńa sobie doinstalować:
+
+```bash title="Instalacja kolekcji"
+ansible-galaxy collection install ibm.power_aix
+```
+
 ## Wartości zmiennych
 
 Wyświetlanie zmiennych dostępnych dla hostów zdefiniowanych pliku inventory (tutaj to `hsm-tsma.pcss`):

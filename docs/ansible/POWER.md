@@ -13,7 +13,6 @@ Dodatkowo bedą potrzebne takie kolekcje z [Ansible Galaxy](https://galaxy.ansib
 
 | Collection                  | Version |
 |-----------------------------|---------|
-| ansible.windows             | 3.5.0   |
 | ibm.power_aix               | 2.0.3   |
 | ibm.power_hmc               | 1.15.0  |
 | ibm.power_vios              | 1.3.0   |
